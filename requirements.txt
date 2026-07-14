@@ -1,0 +1,9 @@
+fastapi==0.139.0
+numpy==2.5.1
+opencv_contrib_python==5.0.0.93
+opencv_python==5.0.0.93
+pydantic==2.13.4
+pymongo==4.17.0
+scikit_learn==1.9.0
+ultralytics==8.4.87
+ultralytics==8.4.90
