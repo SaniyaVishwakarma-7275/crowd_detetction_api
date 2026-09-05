@@ -434,7 +434,7 @@ def detection_loop():
                         buffer.tobytes()
                     ).decode("utf-8")
                 )
-                print(image_base64)
+                print("Crowd alert detected - saving image to MongoDB...")
         
                 alerts_collection.insert_one({
         
@@ -459,6 +459,10 @@ def detection_loop():
                 })
         
                 print("Crowd alert saved to MongoDB")
+        cv2.imshow("AI Crowd Detection", frame)
+
+        if cv2.waitKey(1) & 0xFF == ord("q"):
+            break
 
 
 
@@ -467,13 +471,6 @@ def detection_loop():
 
 
             latest_frame = frame.copy()
-
-
-
-
-
-
-
 # ================= VIDEO STREAM =================
 
 
@@ -706,6 +703,15 @@ def startup_event():
     thread.daemon = True
 
     thread.start()
+# ================= START SERVER =================
 
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(
+        app,
+        host="127.0.0.1",
+        port=8000
+    )
 
 
